@@ -176,8 +176,8 @@ class MonoDepthEvaluator:
         """Helper to mask ground-truth depth based on the selected range and Eigen crop."""
         mask = target > self.min
         if self.max: mask &= target < self.max
-        if self.use_eigen_crop: mask &= self._get_nyud_mask(target.shape)
-        if self.use_nyud_crop: mask &= self._get_eigen_mask(target.shape)
+        if self.use_nyud_crop: mask &= self._get_nyud_mask(target.shape)
+        if self.use_eigen_crop: mask &= self._get_eigen_mask(target.shape)
         return mask
 
     @staticmethod
