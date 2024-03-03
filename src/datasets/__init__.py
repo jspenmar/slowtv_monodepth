@@ -1,6 +1,8 @@
 from .base import *
 from .base_mde import *
 
+from .cribs_tv import *
+from .cribs_tv_lmdb import *
 from .ddad import *
 from .diode import *
 from .kitti_raw import *
@@ -18,6 +20,8 @@ from .tum import *
 __all__ = (
     base.__all__ +
     base_mde.__all__ +
+    cribs_tv.__all__ +
+    cribs_tv_lmdb.__all__ +
     ddad.__all__ +
     diode.__all__ +
     kitti_raw.__all__ +

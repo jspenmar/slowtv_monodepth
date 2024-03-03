@@ -1,0 +1,11 @@
+# -----------------------------------------------------------------------------
+dataset:
+  kitti_lmdb:
+    train: { mode: 'train', use_aug: False }
+
+  mannequin_lmdb:
+    train: { mode: 'train', use_aug: False }
+
+  slow_tv_lmdb:
+    train: { mode: 'train', use_aug: False }
+# -----------------------------------------------------------------------------

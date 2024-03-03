@@ -72,6 +72,8 @@ This process will take a long time.
 All scripts should resume downloads if interrupted.
 
 ```shell
+cd ${DATA_ROOT}/cribs_tv && ${REPO_ROOT}/api/data/download/cribs_tv.sh; cd -
+
 cd ${DATA_ROOT}/DDAD && ${REPO_ROOT}/api/data/download/ddad.sh; cd -
 
 cd ${DATA_ROOT}/Diode && ${REPO_ROOT}/api/data/download/diode.sh; cd -
@@ -106,7 +108,17 @@ cd ${DATA_ROOT}/TUM_RGBD && ${REPO_ROOT}/api/data/download/tum.sh; cd -
 
 Some datasets require additional preprocessing: 
 
+### **CribsTV**
+Split videos into scenes, export video frames & generate splits.
+Requires [`scenedetect`](https://pypi.org/project/scenedetect/) to be installed (provided by the current Conda environment).
 
+> NOTE: For CribsTV we don't estimate Colmap intrinsics. 
+> It is recommended to use `learn_K=True` when training.
+
+```shell
+python api/data/preprocess/export_cribs_tv.py
+#rm $DATA_ROOT/cribs_tv/00???/*.mp4  # Optional (deletes all split video scenes)
+```
 ### **Kitti**
 Copy improved depth maps from the updated benchmark and compute depth hints.
 If you wish to train using proxy depth supervision from SGBM predictions, generate them using the following commands.
@@ -174,9 +186,11 @@ Once you have finished downloading and preprocessing the datasets, you can optio
 This should make the data load faster, as well as reduce the load on the filesystem. 
 You might find this beneficial if you are training in a cluster with limited bandwidth.
 
-We only do this for training datasets (including their validation split): Kitti, Mannequin Challenge and SlowTV.
+We only do this for training datasets (including their validation split): Kitti, Mannequin Challenge, SlowTV and CribsTV.
 
 ```shell
+mkdir ${DATA_ROOT}/cribs_tv_lmdb && python api/data/lmdb/cribs_tv.py
+
 mkdir ${DATA_ROOT}/kitti_raw_sync_lmdb && python api/data/lmdb/kitti.py  --use-hints 1 --use-benchmark 1   # Change if needed to skip hints.
 
 mkdir ${DATA_ROOT}/MannequinChallenge_lmdb && python api/data/lmdb/mannequin.py

@@ -1,0 +1,12 @@
+# -----------------------------------------------------------------------------
+dataset:
+  cribs_tv_lmdb:
+    datum: 'image support K'
+    shape: [ 384, 640 ]
+    supp_idxs: [ -1, 1 ]
+    max_len: 10000
+    randomize: True
+
+    train: { mode: 'train', use_aug: True }
+    val: { mode: 'val', use_aug: False }
+# -----------------------------------------------------------------------------

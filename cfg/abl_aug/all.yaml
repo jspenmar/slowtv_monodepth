@@ -1,0 +1,23 @@
+# -----------------------------------------------------------------------------
+dataset:
+  kitti_lmdb:
+    augmentations:
+      photo: 0.3
+      flip: 0.3
+      auto: 0.3
+      cutout: 0.3
+
+  mannequin_lmdb:
+    augmentations:
+      photo: 0.3
+      flip: 0.3
+      auto: 0.3
+      cutout: 0.3
+
+  slow_tv_lmdb:
+    augmentations:
+      photo: 0.3
+      flip: 0.3
+      auto: 0.3
+      cutout: 0.3
+# -----------------------------------------------------------------------------

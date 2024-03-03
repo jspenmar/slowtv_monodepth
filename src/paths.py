@@ -73,6 +73,8 @@ models: ty.StrDict = {
 
 
 datas: ty.StrDict = {
+    'cribs_tv': 'indoor_tv',
+    'cribs_tv_lmdb': 'indoor_tv_lmdb',
     'ddad': 'DDAD',
     'diode': 'Diode',
     'kitti_depth': 'kitti_depth_benchmark',

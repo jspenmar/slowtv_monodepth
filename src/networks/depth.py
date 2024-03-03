@@ -6,6 +6,7 @@ import src.typing as ty
 from src import register, DEC_REG
 from src.tools import blend_stereo
 from src.utils import sort_dict
+from .backbones import DptEncoder
 
 __all__ = ['DepthNet']
 
@@ -94,7 +95,9 @@ class DepthNet(nn.Module):
 
     def _get_encoder(self) -> tuple[nn.Module, ty.S[int], ty.S[int]]:
         """Return the timm/DPT encoder and feature information. (b, 3, h, w) -> [(b, c, h/2**s, w/2**s)]"""
-        net = timm.create_model(self.enc_name, features_only=True, pretrained=self.pretrained)
+        net = DptEncoder(self.enc_name.replace('dpt_', ''), self.pretrained) if self.enc_name.startswith('dpt_') \
+            else timm.create_model(self.enc_name, features_only=True, pretrained=self.pretrained)
+
         return net, net.feature_info.channels(), net.feature_info.reduction()
 
     def _get_depth_decoder(self, cls: ty.Type[nn.Module]) -> nn.Module:

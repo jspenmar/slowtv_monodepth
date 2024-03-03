@@ -1,0 +1,10 @@
+{
+  "Average Median Translation Error": 2.599287507422958,
+  "Average Median Rotation Error": 46.759383331078055,
+  "Average Median Reprojection Error": 179.4261354454521,
+  "Precision @ Pose Error < (25.0cm, 5deg)": 0.11860056733756585,
+  "AUC @ Pose Error < (25.0cm, 5deg)": 0.3260350836579158,
+  "Precision @ VCRE < 90px": 0.31581791165743617,
+  "AUC @ VCRE < 90px": 0.6082579456762316,
+  "Estimates for % of frames": 1.0
+}

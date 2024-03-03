@@ -274,6 +274,7 @@ Networks producing dense outputs (depth & autoencoder) additionally require a de
 * [`cadepth`](./networks/decoders/cadepth.py): Adds self-attention and channel-wise skip connections. From [CA-Depth](https://arxiv.org/abs/2112.13047).
 * [`ddvnet`](./networks/decoders/ddvnet.py). Predicts depth as a discrete disparity volume. From [Johnston](https://arxiv.org/abs/2003.13951).
 * [`diffnet`](./networks/decoders/diffnet.py). Adds self-attention and channel-wise attention skip-connections. From [DiffNet](https://arxiv.org/abs/2110.09482).
+* [`dpt`](./networks/decoders/dpt.py). Base decoder for transformer-based networks. From [DPT](https://arxiv.org/abs/2103.13413).
 * [`hrdepth`](./networks/decoders/hrdepth.py). Adds progressive skip connections & SqueezeExcitation. From [HRDepth](https://arxiv.org/abs/2110.09482).
 * [`monodepth`](./networks/decoders/monodepth.py). Default Conv+ELU+BilinearUpsample. From [Monodepth](https://arxiv.org/abs/1609.03677).
 * [`superdepth`](./networks/decoders/superdepth.py). Conv+ELU+PixelShuffle. From [SuperDepth](https://arxiv.org/abs/1810.01849).
@@ -325,8 +326,10 @@ A collection of more advanced utilities only depend on each other or on [`utils`
 
 A collection of basic utilities that do not depend on any other custom code from this library.
 
+* [`autoaugment`](./utils/autoaugment.py): `RandAugment` from PyTorch, modified to only produce photometric augmentations.
 * [`callbacks`](./utils/callbacks.py): Custom PyTorch Lighning callbacks, incliding progress bars and anomaly detection.
 * [`collate`](./utils/collate.py): `default_collate` from PyTorch, modified to accept `MultiLevelTimer`.
+* [`cutout`](./utils/cutout.py): `CutOut` augmentation, including multiple `fill` modes.
 * [`deco`](./utils/deco.py): Custom decorators, including `opt_args_deco`, `delegates`, map_container` & `retry_new_on_error`.
 * [`io`](./utils/io.py): YAML loading/writing tools and image conversion.
 * [`loader`](./utils/loader.py): `ConcatDataLoader` that implements a round-robin loading for multiple datasets.

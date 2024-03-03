@@ -3,12 +3,14 @@ from abc import abstractmethod
 
 import kornia.augmentation as ka
 import numpy as np
+import torch
 from PIL import Image
 from matplotlib import pyplot as plt
 
 import src.typing as ty
 from src.tools import ops, viz
-from src.utils import io
+from src.utils import RandAugment, io
+from src.utils.cutout import CutOut
 from . import BaseDataset
 
 __all__ = ['MdeBaseDataset']
@@ -84,11 +86,18 @@ class MdeBaseDataset(BaseDataset, retry_exc=ty.SuppImageNotFoundError):
         # Augmentations
         self.prob_flip = self.augmentations.get('flip', 0 if self.augmentations else 0.5)
         self.prob_photo = self.augmentations.get('photo', 0 if self.augmentations else 0.5)
+        self.prob_auto = self.augmentations.get('auto', 0)
+        self.prob_cutout = self.augmentations.get('cutout', 0)
 
         self.photo = ka.ColorJiggle(
             brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=(-0.1, 0.1),
             p=1.0, same_on_batch=True, keepdim=True,
         )
+        self.cutout = CutOut(
+            scale=(0.02, 0.33), ratio=(0.3, 3.3), value=0.0,
+            p=1, same_on_batch=False, keepdim=True,
+        )
+        self.auto = RandAugment(num_ops=3, magnitude=20)
         self.flip = lambda arr, axis=1: np.ascontiguousarray(np.flip(arr, axis=axis))
 
     @property
@@ -241,6 +250,8 @@ class MdeBaseDataset(BaseDataset, retry_exc=ty.SuppImageNotFoundError):
         """Augment a dataset item. Currently supported are "horizontal flipping" and "colour jittering"."""
         if random.random() <= self.prob_flip: batch = self.apply_flip_aug(batch)
         if random.random() <= self.prob_photo: batch = self.apply_photo_aug(batch)
+        if random.random() <= self.prob_auto: batch = self.apply_auto_aug(batch)
+        if random.random() <= self.prob_cutout: batch = self.apply_cutout_aug(batch)
         return batch
 
     def apply_flip_aug(self, batch: ty.BatchData) -> ty.BatchData:
@@ -268,6 +279,37 @@ class MdeBaseDataset(BaseDataset, retry_exc=ty.SuppImageNotFoundError):
         if self.supp_idxs: imgs = np.concatenate((imgs, x['supp_imgs']))
 
         imgs = ops.to_np(self.photo(ops.to_torch(imgs)))
+
+        x['imgs'] = imgs[0]
+        if self.supp_idxs: x['supp_imgs'] = imgs[1:]
+        return batch
+
+    def apply_auto_aug(self, batch: ty.BatchData) -> ty.BatchData:
+        """Apply auto augmentation to `x`. The same augmentation is applied to target and support."""
+        x, y, m = batch
+        self.logger.debug('Triggered Augmentation: AutoAugment')
+        m['augs'] += '[Auto]'
+
+        imgs = x['imgs'][None]
+        if self.supp_idxs: imgs = np.concatenate((imgs, x['supp_imgs']))
+
+        imgs = (ops.to_torch(imgs) * 255).to(torch.uint8)
+        imgs = self.auto(imgs)
+        imgs = (ops.to_np(imgs) / 255).astype(np.float32)
+
+        x['imgs'] = imgs[0]
+        if self.supp_idxs: x['supp_imgs'] = imgs[1:]
+        return batch
+
+    def apply_cutout_aug(self, batch: ty.BatchData) -> ty.BatchData:
+        x, y, m = batch
+        self.logger.debug('Triggered Augmentation: Cutout')
+        m['augs'] += '[Cutout]'
+
+        imgs = x['imgs'][None]
+        if self.supp_idxs: imgs = np.concatenate((imgs, x['supp_imgs']))
+
+        imgs = ops.to_np(self.cutout(ops.to_torch(imgs)))
 
         x['imgs'] = imgs[0]
         if self.supp_idxs: x['supp_imgs'] = imgs[1:]

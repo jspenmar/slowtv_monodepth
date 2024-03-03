@@ -6,6 +6,16 @@
 
 This repository contains the code associated with the following publications:
 
+> **Kick Back & Relax++: Scaling Beyond Ground-Truth Depth with SlowTV & CribsTV**
+>
+> [Jaime Spencer](https://www.surrey.ac.uk/people/jaime-spencer-martin), 
+> [Chris Russell](https://www.amazon.science/author/chris-russell), 
+> [Simon Hadfield](http://personal.ee.surrey.ac.uk/Personal/S.Hadfield) 
+> and 
+> [Richard Bowden](http://personal.ee.surrey.ac.uk/Personal/R.Bowden/)
+>
+> [ArXiv]() (ArXiv 2024)
+
 > **Kick Back & Relax: Learning to Reconstruct the World by Watching SlowTV**
 >
 > [Jaime Spencer](https://www.surrey.ac.uk/people/jaime-spencer-martin), 
@@ -87,9 +97,10 @@ The only requirements for running the model are: `timm`, `torch` and `numpy`
 
 ## MapFreeReloc
 
-You can download the val/test MapFreeReloc predictions for our public model from:
+You can download the val/test MapFreeReloc predictions for our public models from:
 
 * KBR: https://www.dropbox.com/scl/fi/xy95m4xl5qlqvu6bpn9ba/mapfree_kbr_depth.tar.gz?rlkey=tjg8xbgsowd9fbkvw7uusg53m&dl=0
+* KBR++: https://www.dropbox.com/scl/fi/ua3p7726r7w8ccmk01cwx/mapfree_kbr-_depth.tar.gz?rlkey=qmxkqjf00vs8t2l2e3ftrns2w&dl=0
 
 These can be used in your own MapFreeReloc submission to replace the baseline DPT+KITTI.
 Please remember to [cite us](#citation) if doing so!
@@ -183,6 +194,15 @@ cp -r ./results/* ./models
   
 ## Citation
 If you used the code in this repository or found the papers interesting, please cite them as
+```text
+@inproceedings{spencer2024cribstv,
+title={Kick Back & Relax++: Scaling Beyond Ground-Truth Depth with SlowTV & CribsTV},
+author={Jaime Spencer and Chris Russell and Simon Hadfield and Richard Bowden},
+booktitle={ArXiv Preprint},
+year={2024}
+}
+```
+
 ```text
 @inproceedings{spencer2023slowtv,
 title={Kick Back & Relax: Learning to Reconstruct the World by Watching SlowTV},
