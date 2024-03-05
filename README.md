@@ -14,7 +14,7 @@ This repository contains the code associated with the following publications:
 > and 
 > [Richard Bowden](http://personal.ee.surrey.ac.uk/Personal/R.Bowden/)
 >
-> [ArXiv]() (ArXiv 2024)
+> [ArXiv](https://arxiv.org/abs/2403.01569) (ArXiv 2024)
 
 > **Kick Back & Relax: Learning to Reconstruct the World by Watching SlowTV**
 >
@@ -82,16 +82,17 @@ This repository contains the code associated with the following publications:
 
 ## Pretrained Checkpoints
 
-You can download the pretrained full model from the following DropBox link:
+You can download the pretrained full models from the following DropBox link:
 
 * KBR: https://www.dropbox.com/s/o8j4wyhnhgvh4o7/kbr.ckpt?dl=0
+* KBR++: https://www.dropbox.com/s/j0m77vthq51aaoy/kbr%2B%2B.ckpt?dl=0 
 
 We also provide a [minium-requirements script](./api/quickstart/run.py) to load a pretrained model and 
 compute predictions on a directory of images. 
 This is probably what you want if you just want to try out the model, as opposed to training it yourself.
 Code illustrating how to align the predictions to a ground-truth depth map can be found [here](./api/quickstart/align.py).
 
-The only requirements for running the model are: `timm`, `torch` and `numpy`
+The only requirements for running the model are: `timm`, `torch` and `numpy`.
 
 ---
 
